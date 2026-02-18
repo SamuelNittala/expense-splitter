@@ -21,7 +21,7 @@ def register_error_handlers(app):
         correlation_id = str(uuid.uuid4())[:8]
         logger.warning(
             "app_error",
-            extra={"code": error.code, "message": error.message, "correlation_id": correlation_id},
+            extra={"error_code": error.code, "error_message": error.message, "correlation_id": correlation_id},
         )
         return jsonify({
             "error": {

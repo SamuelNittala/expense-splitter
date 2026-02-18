@@ -10,7 +10,7 @@ A group expense splitting application. Users create groups, log shared expenses,
 docker compose up
 ```
 
-Open http://localhost:5173
+Open http://localhost:5174
 
 ### Manual Setup
 
@@ -28,7 +28,7 @@ cd backend && source .venv/bin/activate && flask run --debug
 cd frontend && npm run dev
 ```
 
-Open http://localhost:5173. If seeded, login with `alice@example.com` / `password123`.
+Open http://localhost:5174. If seeded, login with `alice@example.com` / `password123`.
 
 ## Stack
 

@@ -46,6 +46,11 @@ def register_error_handlers(app):
 
     @app.errorhandler(404)
     def handle_not_found(error):
+        correlation_id = str(uuid.uuid4())[:8]
         return jsonify({
-            "error": {"code": "NOT_FOUND", "message": "Resource not found"}
+            "error": {
+                "code": "NOT_FOUND",
+                "message": "Resource not found",
+                "correlation_id": correlation_id,
+            }
         }), 404

@@ -4,6 +4,16 @@ A group expense splitting application. Users create groups, log shared expenses,
 
 ## Quick Start
 
+### With Docker (recommended)
+
+```bash
+docker compose up
+```
+
+Open http://localhost:5173
+
+### Manual Setup
+
 ```bash
 # One-command setup
 ./scripts/setup.sh

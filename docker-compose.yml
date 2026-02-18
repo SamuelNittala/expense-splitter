@@ -4,7 +4,7 @@ services:
     ports:
       - "5000:5000"
     environment:
-      - FLASK_APP=app
+      - FLASK_APP=wsgi.py
       - SECRET_KEY=dev-secret-key-change-in-production
     volumes:
       - backend-data:/app/instance

@@ -30,36 +30,41 @@ export function LoginPage() {
   };
 
   return (
-    <div>
-      <h1>Login</h1>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <form onSubmit={handleSubmit}>
-        <div>
+    <div className="page page--narrow">
+      <div className="auth-header">
+        <h1>Settle Up</h1>
+        <p>Sign in to your account</p>
+      </div>
+      {error && <p className="error">{error}</p>}
+      <form className="form--stack" onSubmit={handleSubmit}>
+        <div className="form-group">
           <label htmlFor="email">Email</label>
           <input
             id="email"
             type="email"
             required
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <div>
+        <div className="form-group">
           <label htmlFor="password">Password</label>
           <input
             id="password"
             type="password"
             required
+            placeholder="Your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
         <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
+          {loading ? "Signing in..." : "Sign In"}
         </button>
       </form>
-      <p>
-        Don't have an account? <Link to="/register">Register</Link>
+      <p className="auth-footer">
+        Don't have an account? <Link to="/register">Create one</Link>
       </p>
     </div>
   );

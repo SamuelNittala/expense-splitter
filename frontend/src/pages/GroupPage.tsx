@@ -21,19 +21,21 @@ export function GroupPage() {
     enabled: !isNaN(id),
   });
 
-  if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>Error loading group.</p>;
-  if (!group) return <p>Group not found.</p>;
+  if (isLoading) return <div className="page"><p className="loading">Loading...</p></div>;
+  if (error) return <div className="page"><p className="error">Error loading group.</p></div>;
+  if (!group) return <div className="page"><p className="error">Group not found.</p></div>;
 
   return (
-    <div className="group-page">
-      <Link to="/">Back to Dashboard</Link>
-      <h1>{group.name}</h1>
-      <MemberList groupId={id} members={group.members} />
-      <AddExpenseForm groupId={id} />
-      <ExpenseList groupId={id} />
+    <div className="page">
+      <Link to="/" className="back-link">Dashboard</Link>
+      <h1 className="group-title">{group.name}</h1>
       <BalancePanel groupId={id} />
       <SettlementPanel groupId={id} />
+      <hr className="divider" />
+      <ExpenseList groupId={id} />
+      <AddExpenseForm groupId={id} />
+      <hr className="divider" />
+      <MemberList groupId={id} members={group.members} />
     </div>
   );
 }

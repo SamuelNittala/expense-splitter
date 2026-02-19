@@ -25,42 +25,50 @@ export function SettlementPanel({ groupId }: SettlementPanelProps) {
     },
   });
 
-  if (isLoading) return <p>Loading settlements...</p>;
+  if (isLoading) return <p className="loading">Loading settlements...</p>;
 
-  if (settlements.length === 0) return (
-    <section>
-      <h2>Settlements</h2>
-      <p>All settled up!</p>
-    </section>
-  );
+  if (settlements.length === 0)
+    return (
+      <section>
+        <h2>Suggested Settlements</h2>
+        <p className="empty-state">All settled up!</p>
+      </section>
+    );
 
   return (
     <section>
-      <h2>Settlements</h2>
-      <ul>
-        {settlements.map((s) => (
-          <li key={`${s.from_user_id}-${s.to_user_id}`}>
-            <span>
-              {s.from_user_id === user?.id ? "You" : s.from_name} owes{" "}
-              {s.to_user_id === user?.id ? "You" : s.to_name}{" "}
-              {formatCents(s.amount)}
-            </span>
-            {s.from_user_id === user?.id && (
-              <button
-                onClick={() =>
-                  recordPayment.mutate({
-                    paid_to: s.to_user_id,
-                    amount: s.amount,
-                  })
-                }
-                disabled={recordPayment.isPending}
-              >
-                Record Payment
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
+      <h2>Suggested Settlements</h2>
+      {settlements.map((s) => {
+        const fromName = s.from_user_id === user?.id ? "You" : s.from_name;
+        const toName = s.to_user_id === user?.id ? "You" : s.to_name;
+
+        return (
+          <div key={`${s.from_user_id}-${s.to_user_id}`} className="settlement-row">
+            <div className="settlement-row__flow">
+              <span>{fromName}</span>
+              <span className="settlement-row__arrow">&rarr;</span>
+              <span>{toName}</span>
+            </div>
+            <div className="settlement-row__actions">
+              <span className="money">{formatCents(s.amount)}</span>
+              {s.from_user_id === user?.id && (
+                <button
+                  className="btn--settle btn--small"
+                  onClick={() =>
+                    recordPayment.mutate({
+                      paid_to: s.to_user_id,
+                      amount: s.amount,
+                    })
+                  }
+                  disabled={recordPayment.isPending}
+                >
+                  Settle
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })}
     </section>
   );
 }

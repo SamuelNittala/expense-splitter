@@ -43,7 +43,7 @@ export function AddExpenseForm({ groupId }: AddExpenseFormProps) {
     <section>
       <h2>Add Expense</h2>
       {error && <p className="error">{error}</p>}
-      <form onSubmit={handleSubmit}>
+      <form className="inline-form" onSubmit={handleSubmit}>
         <input
           type="number"
           step="0.01"
@@ -52,16 +52,17 @@ export function AddExpenseForm({ groupId }: AddExpenseFormProps) {
           onChange={(e) => setAmount(e.target.value)}
           placeholder="Amount ($)"
           required
+          style={{ maxWidth: "120px", flex: "0 0 auto" }}
         />
         <input
           type="text"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Description"
+          placeholder="What was it for?"
           required
         />
         <button type="submit" disabled={createExpense.isPending}>
-          Add Expense
+          Add
         </button>
       </form>
     </section>

@@ -1,8 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 
 export function useAuth() {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const token = localStorage.getItem("token");
 
   const { data: user, isLoading } = useQuery({
@@ -26,6 +28,7 @@ export function useAuth() {
   const logout = () => {
     localStorage.removeItem("token");
     queryClient.clear();
+    navigate("/login");
   };
 
   return {

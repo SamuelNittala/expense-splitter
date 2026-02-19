@@ -39,13 +39,16 @@ export function MemberList({ groupId, members }: MemberListProps) {
       <h2>Members</h2>
       <ul>
         {members.map((m) => (
-          <li key={m.user_id}>
-            {m.name} ({m.email})
+          <li key={m.user_id} className="list-item">
+            <div className="list-item__label">
+              <span className="list-item__name">{m.name}</span>
+              <span className="list-item__detail">{m.email}</span>
+            </div>
           </li>
         ))}
       </ul>
       {error && <p className="error">{error}</p>}
-      <form onSubmit={handleSubmit}>
+      <form className="inline-form" onSubmit={handleSubmit} style={{ marginTop: "0.75rem" }}>
         <input
           type="email"
           value={email}
@@ -53,7 +56,7 @@ export function MemberList({ groupId, members }: MemberListProps) {
           placeholder="Add member by email"
           required
         />
-        <button type="submit" disabled={addMember.isPending}>
+        <button type="submit" className="btn--ghost" disabled={addMember.isPending}>
           Add
         </button>
       </form>
